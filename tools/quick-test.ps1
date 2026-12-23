@@ -10,9 +10,11 @@ if ($LASTEXITCODE -ne 0) {
 }
 $client = '.runtime\cloudflared.exe'
 if (-not (Test-Path -LiteralPath $client)) {
-    Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-windows-amd64.exe' -OutFile $client
+    & $python -c "import urllib.request; urllib.request.urlretrieve('https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-windows-amd64.exe','.runtime/cloudflared.exe')"
+    if ($LASTEXITCODE -ne 0) { throw 'Cloudflare download failed.' }
 }
-if ((Get-FileHash -LiteralPath $client -Algorithm SHA256).Hash -ne '6957105ACAF646BD45A85F651057BDE93738A7124DC41D6324F8ABFE530A7264') {
+& $python -c "import hashlib,sys; sys.exit(int(hashlib.sha256(open('.runtime/cloudflared.exe','rb').read()).hexdigest().upper()!='6957105ACAF646BD45A85F651057BDE93738A7124DC41D6324F8ABFE530A7264'))"
+if ($LASTEXITCODE -ne 0) {
     throw 'Unexpected client checksum. Check the release before proceeding.'
 }
 & $python -u studio/trial.py
