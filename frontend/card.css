@@ -1,0 +1,137 @@
+* {box-sizing:border-box}
+:root {
+  --cream:#fdfae9; --ink:#ec710c;
+  --button-art:url("../图片素材/按钮样式.png");
+  --round:"Arial Rounded MT Bold","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+body {margin:0;background:#eee4cf;color:var(--ink);font-family:var(--round);text-align:center;
+  background-image:linear-gradient(90deg,#fff5d95c,#fff5d95c),url("../图片素材/7-1.png");
+  background-size:max(103%,25vh) auto;background-position:center;overflow:hidden}
+button {font:inherit;cursor:pointer;color:inherit;padding:0;border:0;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;user-select:none}
+button:focus-visible {outline:3px solid #5197d5;outline-offset:5px}
+img {display:block;width:100%;pointer-events:none;user-select:none}
+svg {width:1.32em;height:1.32em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[hidden] {display:none!important}
+.sr {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#card {
+  position:relative;margin:auto;width:100%;max-width:480px;height:100vh;height:100dvh;
+  overflow:hidden;isolation:isolate;background:var(--cream);container-type:inline-size;
+  box-shadow:0 0 60px #87571c23;
+}
+.paper {position:absolute;inset:-2px;background:url("../图片素材/7-1.png") center top/100% auto repeat-y}
+#opening,.scene,#confetti {position:absolute;inset:0;overflow:hidden}
+#confetti {pointer-events:none;width:100%;height:100%}
+.scene {visibility:hidden;opacity:0;transition:opacity .42s,visibility .42s}
+.full {position:absolute;top:0;left:-.5%;width:101%;height:100%}
+.cover .full {object-fit:cover;object-position:50% 52%}
+[data-state=cover] .cover,[data-state=greeting] .cover,[data-state=heart] .heart,[data-state=cake] .cake {visibility:visible;opacity:1}
+h1 {position:absolute;top:32.7%;left:0;width:100%;margin:0;transform:translateY(-50%);font-size:32px;
+  font-size:clamp(24px,8.3cqw,40px);color:#fa7b0c;font-weight:900;letter-spacing:.015em;
+  text-shadow:0 2px #fff6d6;animation:hello .65s both}
+h1 img {width:auto;max-width:82%;height:1.14em;object-fit:contain;margin:auto}
+@keyframes hello {from {opacity:0;transform:translateY(-32%)}}
+.action,#sound {color:white;background:transparent var(--button-art) center/100% 100% no-repeat;
+  transition:transform .16s}
+.action {display:inline-grid;place-items:center;width:clamp(176px,50.5cqw,244px);aspect-ratio:406/102;
+  font-size:clamp(14px,4cqw,19px);font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.action:active,#sound:active {transform:scale(.96)}
+#opening .action {position:absolute;left:50%;translate:-50% -50%}
+#start {top:76%;animation:show .6s .22s backwards}
+[data-state=greeting] #start {display:none}
+@keyframes show {from {opacity:0;transform:translateY(14px)}}
+/* 同一张原图分成纸面和爱心。两层沿同一条轮廓裁切，彩纸留在原位。 */
+.heart {background:var(--cream)}
+.heart-sheet {
+  --outline:50% 34%,40% 31.6%,32% 31.3%,25% 32%,17% 34.5%,10% 38%,
+    5% 42%,3.9% 47%,4.8% 51%,7.6% 55%,14% 59%,24% 64%,34% 68.8%,
+    48% 73.8%,52% 73.8%,66% 69%,77% 64%,86% 59%,92% 55.6%,95.2% 50%,
+    95.2% 44.5%,92% 40%,85% 36%,76% 32.5%,68% 31.3%,60% 31.6%,50% 34%;
+  position:absolute;top:52%;left:50%;transform:translate(-50%,-52%);
+  width:max(101%,46dvh);aspect-ratio:804/1748;
+}
+.heart-sheet::before,.heart-art {content:"";position:absolute;inset:0;
+  background:url("../图片素材/1-1.png") center/100% 100% no-repeat}
+.heart-sheet::before {clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--outline))}
+.heart-art {clip-path:polygon(var(--outline));transform-origin:50% 52%}
+[data-state=heart] .heart {transition-duration:.2s}
+[data-state=heart] .heart-art {animation:heart-in .86s .14s both}
+@keyframes heart-in {
+  0% {opacity:0;transform:translateY(5%) scale(.28);animation-timing-function:cubic-bezier(.25,.44,.25,1)}
+  54% {opacity:1;transform:translateY(-.55%) scale(1.055);animation-timing-function:ease-in-out}
+  78% {transform:translateY(.16%) scale(.985);animation-timing-function:ease-in-out}
+  100% {transform:translateY(0) scale(1)}
+}
+#words {position:absolute;inset:0;display:grid;place-items:center;color:#fb7b0b;font-size:11.4cqw;font-weight:900}
+#words.number {font-size:24cqw;font-family:"Arial Rounded MT Bold","Trebuchet MS",var(--round)}
+#words span {white-space:nowrap;animation:word-out .14s var(--exit) ease-in both}
+#words span.lettering {font-size:0}
+#words .lettering img {width:auto;height:12.8cqw}
+#words.number .lettering img {height:22cqw}
+#words canvas {position:absolute;inset:0;margin:auto;width:100%;height:auto;pointer-events:none}
+@keyframes word-out {to {opacity:0}}
+.heart.paused * {animation-play-state:paused}
+.portrait {position:absolute;bottom:0;height:calc(100% + clamp(0px,50cqw - 23dvh,4dvh));left:50%;
+  transform:translateX(-50%);width:100%;max-width:50dvh;
+  -webkit-mask-image:linear-gradient(90deg,transparent,black 1.5%,black 98.5%,transparent)}
+.cake {background:var(--cream)}
+[data-state=cake] .portrait {animation:present .84s cubic-bezier(.2,.9,.3,1.16) both}
+@keyframes present {from {opacity:0;bottom:-7%}}
+.flame {position:absolute;top:52.95%;left:51%;width:3.8%;aspect-ratio:.75;
+  background:radial-gradient(ellipse at 50% 75%,#ffffd5 20%,#ffdc54 50%,#ff9728 85%);border-radius:65% 35% 55% 45%;
+  box-shadow:0 0 12px 4px #ffee7299;transform-origin:50% 100%;animation:flicker .36s ease-in-out infinite alternate}
+@keyframes flicker {from {transform:translate(-50%,-83%) rotate(6deg)}to {transform:translate(-50%,-83%) rotate(-9deg) scale(.95,1.18)}}
+#unwrap {top:min(92%,100% - env(safe-area-inset-bottom,0px) - max(32px,9cqw))}
+[data-state=cake] #unwrap {animation:show .55s .75s backwards}
+#sound {position:absolute;right:max(16px,env(safe-area-inset-right));top:calc(15px + env(safe-area-inset-top));
+  height:42px;width:46px;display:grid;place-items:center}
+#sound svg {width:24px;height:24px}
+#sound ellipse {fill:currentColor}
+#sound[aria-pressed=true] .slash {display:none}
+.playing svg {animation:swing 1.6s ease-in-out infinite}
+@keyframes swing {25% {transform:rotate(12deg)}75% {transform:rotate(-12deg)}}
+#letter {position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;outline:none;scrollbar-width:none;
+  padding:calc(12cqw + env(safe-area-inset-top)) 0 calc(12cqw + env(safe-area-inset-bottom));
+  background:var(--cream) url("../图片素材/7-1.png") center top/101% auto repeat-y;
+  background-attachment:local;animation:read .7s ease-out both}
+#letter::-webkit-scrollbar {display:none}
+@keyframes read {from {opacity:.3;transform:translateY(8%)}}
+h2,h3,p,figure {margin:0}
+h2 {color:#f67b0b;font-size:7.55cqw;font-weight:900;letter-spacing:.03em;line-height:1.25}
+h2[lang=en] {font-family:"Chalkboard SE","Comic Sans MS",var(--round);font-size:5.5cqw;letter-spacing:.01em}
+p {font-size:3.95cqw;line-height:1.55;font-weight:500;margin-top:3.5cqw;color:#c86012}
+.intro {margin-top:7cqw}
+.intro p {line-height:1.47}
+.memory {position:relative;margin:10cqw 0 7cqw}
+.memory>img:first-child {clip-path:inset(0 1% 0 1%);filter:url(#paper-cutout)}
+.memory .sticker {position:absolute;width:19.65%;top:-12%;right:3.5%}
+.window {position:absolute;inset:9% 9.7% 8.6% 9.35%;overflow:hidden}
+.window img {position:absolute;width:124.076%;left:-11.42%;height:auto}
+#photo1 {top:-300.77%}
+#photo2 {top:-534%}
+.window img.custom {width:100%;height:100%;inset:0!important;object-fit:cover}
+.note {margin:8cqw auto 5cqw;padding:29.5cqw 14cqw 20cqw;min-height:110.7cqw;clip-path:inset(0 1% 1% 1%);
+  background:url("../图片素材/7-5.png") center/100% 100% no-repeat;color:#ad510d}
+.note h3 {font-size:4.2cqw}
+.note p {white-space:pre-line;font-size:3.96cqw;color:inherit;overflow-wrap:anywhere}
+.note .signature {font-weight:700;text-align:right}
+.note h3,.intro p {overflow-wrap:anywhere}
+.reveal {opacity:0;transform:translateY(24px);transition:transform .65s ease,opacity .65s}
+.reveal.visible {opacity:1;transform:none}
+@media(min-aspect-ratio: 47/100) {
+  h1 {top:calc(52% - 42cqw)}
+  #start {top:calc(52% + 52cqw)}
+}
+@media(min-aspect-ratio: 3/5) {
+  #card {max-width:min(480px,60vh)}
+}
+@media(max-height:480px) and (orientation:landscape) {
+  #card {max-width:64vh}
+  #sound {top:6px;right:6px;width:34px;height:34px}
+  .action {font-size:12px;width:144px}
+  h1 {font-size:8cqw}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:after {animation:none!important;transition:none!important}
+  .flame {transform:translate(-50%,-83%)}
+}

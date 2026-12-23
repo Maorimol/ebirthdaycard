@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fdfae8">
+  <title>一份生日惊喜</title>
+  <link rel="icon" href="../图片素材/7-4.png">
+  <link rel="stylesheet" href="card.css">
+</head>
+<body>
+  <main id="card" data-state="cover">
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0">
+      <defs>
+        <!-- 只让相框外的白底透明，保留蓝色、黄色手绘边框的遮盖力。 -->
+        <filter id="paper-cutout" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="1 0 0 0 0
+                                               0 1 0 0 0
+                                               0 0 1 0 0
+                                               0 -6 0 6 0"/>
+        </filter>
+      </defs>
+    </svg>
+    <div class="paper" aria-hidden="true"></div>
+    <section id="opening" aria-label="生日贺卡">
+      <div class="scene cover">
+        <img class="full" src="../图片素材/0-1.png" alt="戴派对帽的柿子小狗">
+        <h1>Hi，<span data-name></span></h1>
+        <button id="start" class="action">开启生日贺卡</button>
+      </div>
+      <div class="scene heart" aria-hidden="true">
+        <div class="heart-sheet" aria-hidden="true">
+          <div class="heart-art"></div>
+        </div>
+        <div id="words" aria-hidden="true"></div>
+      </div>
+      <div class="scene cake" aria-hidden="true">
+        <div class="portrait">
+          <img class="full" src="../图片素材/6-1.png" alt="HAPPY BIRTHDAY，小狗捧着点燃蜡烛的生日蛋糕">
+          <i class="flame"></i>
+        </div>
+        <button id="unwrap" class="action">还有一份惊喜送给你</button>
+      </div>
+    </section>
+    <article id="letter" hidden aria-label="写给你的生日信" tabindex="-1">
+      <img class="banner" src="../图片素材/7-2.png" alt="小狗送你一个大蛋糕">
+      <section class="intro">
+        <h2 lang="en">HAPPY BIRTHDAY</h2>
+        <p>今天是一个特别特别的日子<br>因为这一天，<br>世界上多了一个笑起来像小太阳一样的女孩<br>亲爱的<span data-name></span><br>生日快乐呀！</p>
+      </section>
+      <figure class="memory reveal">
+        <img src="../图片素材/7-3.png" alt="">
+        <div class="window"><img id="photo1" src="../图片素材/7.png" alt="在生日气球前比心"></div>
+        <img class="sticker" src="../图片素材/7-4.png" alt="">
+      </figure>
+      <section class="reveal">
+        <h2>愿你</h2>
+        <p>所念皆如愿<br>所行皆坦途<br>每一天都有小惊喜<br>每一岁都比上一岁更快乐</p>
+      </section>
+      <figure class="memory reveal">
+        <img src="../图片素材/7-3.png" alt="">
+        <div class="window"><img id="photo2" src="../图片素材/7.png" alt="抱着星星的生日合照"></div>
+        <img class="sticker" src="../图片素材/7-4.png" alt="">
+      </figure>
+      <section class="reveal">
+        <h2>每天开心</h2>
+        <p>烦恼统统跑掉<br>好运天天报到<br>做一只无忧无虑的小露猪～</p>
+      </section>
+      <section class="note reveal">
+        <h3>亲爱的<span data-name></span>小朋友</h3>
+        <p id="message"></p>
+      </section>
+      <button id="replay" class="action">再看一次</button>
+    </article>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <button id="sound" aria-label="背景音乐" aria-pressed="true">
+      <svg viewBox="0 0 28 28"><path d="M10 19V7l13-3v12M10 11l13-3"/><ellipse cx="6.8" cy="20" rx="3.4" ry="2.5"/><ellipse cx="19.8" cy="17.2" rx="3.4" ry="2.5"/><path class="slash" d="m4 3 21 22"/></svg>
+    </button>
+    <span class="sr" role="status"></span>
+  </main>
+  <script src="content.js"></script>
+  <script src="lettering.js"></script>
+  <script src="card.js"></script>
+</body>
+</html>
