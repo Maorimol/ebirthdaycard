@@ -1,4 +1,4 @@
-const project=null;
+const project={"url":"https://swlrmrnkjfacxpkxchdg.supabase.co","key":"sb_publishable_2B7JyOfrOoWpYYZ7Y73Ylg_itjZYXcr"};
 const ticketPattern=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 const [route,ticket]=location.hash.slice(1).split('/');
 addEventListener('hashchange',()=>location.reload());
